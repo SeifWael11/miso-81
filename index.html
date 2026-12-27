@@ -237,4 +237,172 @@
   </div>
 
   <script>
-    // ======== عدّل البيانات
+    // ======== عدّل البيانات دي براحتك ========
+    const HER_NAME = "Miso❤️";                         // اسمها أو دلعها
+    const SECRET_PASSWORD = "1572025";                       // الباسورد
+    const PASSWORD_HINT = "تلميح: اليوم اللي اتقابلنا فيه لأول مرة ❤️";
+    const FIRST_MEET_DATE = "2025-07-15T00:00:00";        // تاريخ أول مقابلة: سنة-شهر-يوم
+    const MESSAGE = `كل سنة وانتي طيبة يا أجمل وأحن وأغلى إنسانة في حياتي ❤️❤️
+
+كل سنة وانتي منورة الدنيا بوجودك، وكل سنة وانتي سبب في ابتسامتي وسعادتي. أنا مش عارف أوصفلك قد إيه وجودك في حياتي فارق معايا، وقد إيه أنا محظوظ إنك معايا. يمكن الكلام مهما كان حلو مش هيقدر يوصف مكانتك عندي، بس عايزك تعرفي إنك بالنسبالي مش مجرد حد بحبه، انتي بقيتي جزء من كل حاجة حلوة في حياتي.
+
+في يوم زي ده اتولدت أجمل بنت عيني شافتها، والبنت اللي قلبي اختارها من وسط كل الناس. عايز أشوفك دايمًا مبسوطة، وضحكتك عمرها ما تفارق وشك، وكل أحلامك تتحقق، وأكون دايمًا جنبك في كل لحظة حلوة وصعبة.
+
+نفسي كل عيد ميلاد ليكي أكون معاكي، وأفضل أشوف الفرحة في عينيكي، وأفضل كل سنة أحبك أكتر من السنة اللي قبلها. وصدقيني مهما شوفت ناس ومهما كانت الدنيا مليانة ناس حلوة، عيني مش بتشوف غيرك، وقلبي مش بيختار غيرك.
+
+بحبك أوي، وكل سنة وانتي حبيبتي وأجمل حاجة حصلتلي، وعقبال مليون سنة وانتي معايا وفي حضني يا روحي , بحبك. ❤️🎂`;
+    const SIGNATURE = "— بحبك، سيف";
+
+    const SONG_START = 26; // البداية: الثانية 26
+    const SONG_END = 96;   // النهاية: دقيقة و 36 ثانية
+    // =========================================
+
+    document.getElementById("lock-title").textContent = `مفاجأة لـ ${HER_NAME}`;
+    const hintText = document.getElementById("hint-text");
+    hintText.textContent = PASSWORD_HINT;
+    hintText.style.display = "none";
+    let wrongAttempts = 0;
+
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-toggle");
+
+    // إعادة الجزء المحدد من الأغنية لما يوصل لدقيقة و 36 ثانية
+    music.addEventListener("timeupdate", () => {
+      if (music.currentTime >= SONG_END) {
+        music.currentTime = SONG_START;
+        music.play();
+      }
+    });
+
+    document.getElementById("password-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    function checkPassword() {
+      const input = document.getElementById("password-input").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+      const lockScreen = document.getElementById("lock-screen");
+
+      if (input === SECRET_PASSWORD) {
+        lockScreen.style.display = "none";
+        document.getElementById("bday-title").textContent = "كل سنة وإنتي طيبة يا حبيبتي ❤️ 🎂";
+        document.getElementById("bday-signature").textContent = SIGNATURE;
+        document.getElementById("birthday-screen").style.display = "block";
+        musicBtn.style.display = "block";
+
+        // تشغيل الأغنية من الثانية 26
+        music.currentTime = SONG_START;
+        music.play().catch(() => {
+          musicBtn.textContent = "▶️ تشغيل الأغنية";
+        });
+
+        startRosesAndHearts();
+        startCounter();
+        typeMessage();
+      } else {
+        wrongAttempts++;
+        errorMsg.textContent = "الباسورد غلط يا عبيطه جربي تاني 😅";
+        if (wrongAttempts >= 2) {
+          hintText.style.display = "block";
+        }
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
+      }
+    }
+
+    // تأثير الكتابة التدريجية للرسالة
+    function typeMessage() {
+      const msgEl = document.getElementById("bday-message");
+      const sigEl = document.getElementById("bday-signature");
+      const chars = Array.from(MESSAGE); // للتعامل السليم مع الإيموجي
+      let index = 0;
+
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      msgEl.innerHTML = "";
+      msgEl.appendChild(cursor);
+
+      function typeNext() {
+        if (index < chars.length) {
+          cursor.insertAdjacentText("beforebegin", chars[index]);
+          index++;
+          setTimeout(typeNext, chars[index - 1] === "\n" ? 250 : 38);
+        } else {
+          cursor.remove();
+          sigEl.style.opacity = "1";
+        }
+      }
+      typeNext();
+    }
+
+    // تفاعل الورد والقلوب عند الضغط في أي مكان في الشاشة
+    document.addEventListener("click", function(e) {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+      const emojis = ["❤️", "💖", "🌹", "✨", "🌷", "💕"];
+      for (let i = 0; i < 6; i++) {
+        const span = document.createElement("span");
+        span.className = "tap-burst";
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = e.clientX + "px";
+        span.style.top = e.clientY + "px";
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5);
+        const distance = 45 + Math.random() * 45;
+        span.style.setProperty("--tx", `${Math.cos(angle) * distance}px`);
+        span.style.setProperty("--ty", `${Math.sin(angle) * distance}px`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 900);
+      }
+    });
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "⏸️ إيقاف الأغنية";
+      } else {
+        music.pause();
+        musicBtn.textContent = "▶️ تشغيل الأغنية";
+      }
+    }
+
+    function startCounter() {
+      const startDate = new Date(FIRST_MEET_DATE).getTime();
+      function update() {
+        const now = new Date().getTime();
+        const diff = Math.max(0, now - startDate);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    function startRosesAndHearts() {
+      const emojis = ["🌹", "🌷", "🌸", "💐", "❤️", "💖", "✨"];
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => createPetal(emojis), i * 80);
+      }
+      setInterval(() => createPetal(emojis), 260);
+    }
+
+    function createPetal(emojis) {
+      const el = document.createElement("div");
+      el.className = "petal";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (Math.random() * 3 + 3.5) + "s";
+      el.style.fontSize = (Math.random() * 16 + 18) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+  </script>
+</body>
+</html>
