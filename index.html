@@ -230,7 +230,10 @@
     // =========================================
 
     document.getElementById("lock-title").textContent = `مفاجأة لـ ${HER_NAME}`;
-    document.getElementById("hint-text").textContent = PASSWORD_HINT;
+   const hintText = document.getElementById("hint-text");
+hintText.textContent = PASSWORD_HINT;
+hintText.style.display = "none";
+let wrongAttempts = 0;
 
     const music = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-toggle");
@@ -268,12 +271,16 @@
 
         startRosesAndHearts();
         startCounter();
-      } else {
-        errorMsg.textContent = "الباسورد غلط يا عبيطه جربي تاني 😂";
-        lockScreen.classList.remove("shake");
-        void lockScreen.offsetWidth;
-        lockScreen.classList.add("shake");
-      }
+      } } else {
+  wrongAttempts++;
+  errorMsg.textContent = "الباسورد غلط يا عبيطه جربي تاني 😅";
+  if (wrongAttempts >= 2) {
+    document.getElementById("hint-text").style.display = "block";
+  }
+  lockScreen.classList.remove("shake");
+  void lockScreen.offsetWidth;
+  lockScreen.classList.add("shake");
+}
     }
 
     function toggleMusic() {
