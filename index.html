@@ -53,7 +53,7 @@
     }
     input[type="password"]:focus { border-color: #ff758f; box-shadow: 0 0 12px rgba(255, 117, 143, 0.35); }
 
-    button.main-btn {
+    button.main-btn, button.eye-btn {
       width: 100%;
       padding: 14px;
       border: none;
@@ -65,7 +65,14 @@
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    button.main-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); }
+    button.main-btn:hover, button.eye-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); }
+
+    button.eye-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 117, 143, 0.4);
+      margin-top: 15px;
+      font-size: 14px;
+    }
 
     .error { color: #ff8fa3; font-size: 13px; margin-top: 12px; min-height: 20px; }
     .hint { font-size: 12px; color: rgba(255, 255, 255, 0.55); margin-top: 14px; }
@@ -159,6 +166,34 @@
       transition: opacity 1s ease;
     }
 
+    /* سكشن الصور المخفي */
+    #eyes-section {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 117, 143, 0.2);
+    }
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .photos-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 117, 143, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .eyes-msg {
+      font-size: 14px;
+      color: #ffccd5;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
     /* الورد والقلوب المتساقطة */
     .petal {
       position: fixed;
@@ -231,6 +266,21 @@
       <div class="counter-box"><span class="counter-num" id="hours">0</span><span class="counter-label">ساعة</span></div>
       <div class="counter-box"><span class="counter-num" id="minutes">0</span><span class="counter-label">دقيقة</span></div>
       <div class="counter-box"><span class="counter-num" id="seconds">0</span><span class="counter-label">ثانية</span></div>
+    </div>
+
+    <!-- زرار مفاجأة الصور -->
+    <button class="eye-btn" onclick="toggleEyes()">👀 هدية خاصة لعيونك ❤️</button>
+
+    <!-- سكشن الـ 4 صور المخفي -->
+    <div id="eyes-section">
+      <div class="photos-grid">
+        <!-- عدّل أسماء الصور هنا لو كانت مختلفة عندك -->
+        <img src="eye1.jpg" alt="عيونها 1">
+        <img src="eye2.jpg" alt="عيونها 2">
+        <img src="her1.jpg" alt="صورة 1">
+        <img src="her2.jpg" alt="صورة 2">
+      </div>
+      <p class="eyes-msg">أجمل عيون وأجمل ضحكة شفتها في حياتي... فيها كل الأمان والراحة ❤️</p>
     </div>
 
     <div class="signature" id="bday-signature"></div>
@@ -311,11 +361,21 @@
       }
     }
 
+    // إظهار/إخفاء سكشن الصور
+    function toggleEyes() {
+      const eyesSection = document.getElementById("eyes-section");
+      if (eyesSection.style.display === "none" || eyesSection.style.display === "") {
+        eyesSection.style.display = "block";
+      } else {
+        eyesSection.style.display = "none";
+      }
+    }
+
     // تأثير الكتابة التدريجية للرسالة
     function typeMessage() {
       const msgEl = document.getElementById("bday-message");
       const sigEl = document.getElementById("bday-signature");
-      const chars = Array.from(MESSAGE); // للتعامل السليم مع الإيموجي
+      const chars = Array.from(MESSAGE);
       let index = 0;
 
       const cursor = document.createElement("span");
